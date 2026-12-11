@@ -19,7 +19,8 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { formatFcfa, formatHour } from "@/lib/utils";
 import { nextDailyEvent, nextWeeklyEvent, diffParts, drawNameForDate, nigerDateLabel, scheduleForNigerDay, type WeeklyGameSchedule } from "@/lib/schedule";
-import heroBackground from "@/assets/coup-sur-home-background.webp";
+import heroBackground from "@/assets/coup-sur-celebration.webp.asset.json";
+import heroBackgroundMobile from "@/assets/coup-sur-celebration-mobile.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +32,8 @@ export const Route = createFileRoute("/")({
           "Jouez au PMU, Loto Balsa et Pari Foot depuis votre téléphone. Paiement mobile, reçu QR Code, notification de gain par SMS.",
       },
       { property: "og:title", content: "Coup Sûr — Jouez en ligne au Niger" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "PMU, Loto Balsa, Pari Foot. Jouez en 3 clics depuis Niamey ou partout au Niger.",
@@ -307,24 +310,19 @@ function HomeContent() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-hero text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-30 sm:opacity-40"
-          style={{
-            backgroundImage: `url(${heroBackground})`,
-            backgroundPosition: "center center",
-          }}
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, oklch(0.16 0.025 225 / 0.96) 0%, oklch(0.16 0.025 225 / 0.85) 45%, oklch(0.16 0.025 225 / 0.45) 100%)",
-          }}
-          aria-hidden
-        />
-        <div className="absolute inset-0 grid-bg opacity-30" aria-hidden />
+      <section className="home-hero relative overflow-hidden text-white">
+        <picture className="home-hero-photo pointer-events-none" aria-hidden="true">
+          <source media="(max-width: 639px)" srcSet={heroBackgroundMobile.url} />
+          <img
+            src={heroBackground.url}
+            alt=""
+            width={1280}
+            height={853}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className="home-hero-scrim pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-14">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest backdrop-blur">

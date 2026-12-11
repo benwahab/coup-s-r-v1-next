@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Serve homepage photography through Lovable asset pointers with a mobile picture source and semantic CSS scrims; this limits image transfer and keeps content readable without coupling assets to route bootstrap.

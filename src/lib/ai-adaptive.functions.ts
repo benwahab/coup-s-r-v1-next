@@ -36,8 +36,8 @@ async function storePrediction(
   gameId: string,
   referenceId: string,
   predictionDate: string,
-  features: Json,
-  prediction: Json,
+  features: NonNullable<Json>,
+  prediction: NonNullable<Json>,
 ) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
@@ -170,8 +170,8 @@ export const generateAdaptivePmu = createServerFn({ method: "POST" })
       "pmu",
       race.id,
       race.race_date,
-      features as Json,
-      prediction as Json,
+      features,
+      prediction,
     );
 
     return { prediction, modelVersion: MODEL_VERSION };
@@ -236,7 +236,7 @@ export const generateAdaptiveLoto = createServerFn({ method: "POST" })
       data.drawDate,
       data.drawDate,
       { historyDraws: history.length, frequency: Object.fromEntries(counts) },
-      prediction as Json,
+      prediction,
     );
 
     return { prediction, modelVersion: MODEL_VERSION };
@@ -360,8 +360,8 @@ export const generateAdaptiveFoot = createServerFn({ method: "POST" })
       "foot",
       fixture.id,
       new Date(fixture.kickoff_at).toISOString().slice(0, 10),
-      features as Json,
-      prediction as Json,
+      features,
+      prediction,
     );
 
     return { prediction, modelVersion: MODEL_VERSION };
