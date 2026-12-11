@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -21,6 +21,7 @@ export type Database = {
           permission: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -42,18 +43,19 @@ export type Database = {
           game_id: string
           id: string
           last_evaluated_at: string | null
-          metrics: Json
+          metrics: NonNullable<Json>
           model_version: string
           sample_size: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           brier_score?: number | null
           game_id: string
           id?: string
           last_evaluated_at?: string | null
-          metrics?: Json
+          metrics?: NonNullable<Json>
           model_version: string
           sample_size?: number
           updated_at?: string
@@ -64,7 +66,7 @@ export type Database = {
           game_id?: string
           id?: string
           last_evaluated_at?: string | null
-          metrics?: Json
+          metrics?: NonNullable<Json>
           model_version?: string
           sample_size?: number
           updated_at?: string
@@ -77,26 +79,27 @@ export type Database = {
           correct: boolean | null
           created_at: string
           evaluated_at: string | null
-          features: Json
+          features: NonNullable<Json>
           game_id: string
           id: string
           model_version: string
-          prediction: Json
+          prediction: NonNullable<Json>
           prediction_date: string
           reference_id: string
           score: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           actual_result?: Json | null
           correct?: boolean | null
           created_at?: string
           evaluated_at?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           game_id: string
           id?: string
           model_version: string
-          prediction: Json
+          prediction: NonNullable<Json>
           prediction_date: string
           reference_id: string
           score?: number | null
@@ -107,11 +110,11 @@ export type Database = {
           correct?: boolean | null
           created_at?: string
           evaluated_at?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           game_id?: string
           id?: string
           model_version?: string
-          prediction?: Json
+          prediction?: NonNullable<Json>
           prediction_date?: string
           reference_id?: string
           score?: number | null
@@ -128,6 +131,7 @@ export type Database = {
           ip: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -154,6 +158,7 @@ export type Database = {
           success: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -170,6 +175,54 @@ export type Database = {
         }
         Relationships: []
       }
+      cashout_requests: {
+        Row: {
+          completed_at: string | null
+          id: string
+          prize: number
+          processed_by: string | null
+          provider_reference: string | null
+          requested_at: string
+          status: string
+          ticket_code: string
+          ticket_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          id?: string
+          prize: number
+          processed_by?: string | null
+          provider_reference?: string | null
+          requested_at?: string
+          status?: string
+          ticket_code: string
+          ticket_id: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          prize?: number
+          processed_by?: string | null
+          provider_reference?: string | null
+          requested_at?: string
+          status?: string
+          ticket_code?: string
+          ticket_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cashout_requests_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: true
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       draw_results: {
         Row: {
           created_at: string
@@ -180,13 +233,14 @@ export type Database = {
           pmu_race_id: string | null
           published_at: string | null
           published_by: string | null
-          submitted_by: string | null
-          reviewed_by: string | null
+          result: NonNullable<Json>
           reviewed_at: string | null
-          result: Json
+          reviewed_by: string | null
           status: string
+          submitted_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           draw_date: string
@@ -196,11 +250,11 @@ export type Database = {
           pmu_race_id?: string | null
           published_at?: string | null
           published_by?: string | null
-          submitted_by?: string | null
-          reviewed_by?: string | null
+          result: NonNullable<Json>
           reviewed_at?: string | null
-          result: Json
+          reviewed_by?: string | null
           status?: string
+          submitted_by?: string | null
           updated_at?: string
         }
         Update: {
@@ -212,11 +266,11 @@ export type Database = {
           pmu_race_id?: string | null
           published_at?: string | null
           published_by?: string | null
-          submitted_by?: string | null
-          reviewed_by?: string | null
+          result?: NonNullable<Json>
           reviewed_at?: string | null
-          result?: Json
+          reviewed_by?: string | null
           status?: string
+          submitted_by?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -235,7 +289,7 @@ export type Database = {
           created_at: string
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           method: string | null
           payment_id: string | null
           prize: number | null
@@ -244,12 +298,13 @@ export type Database = {
           ticket_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           method?: string | null
           payment_id?: string | null
           prize?: number | null
@@ -263,7 +318,7 @@ export type Database = {
           created_at?: string
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           method?: string | null
           payment_id?: string | null
           prize?: number | null
@@ -291,19 +346,20 @@ export type Database = {
       }
       foot_ai_analyses: {
         Row: {
-          analysis: Json
+          analysis: NonNullable<Json>
           created_at: string
           fixture_id: string
           model_used: string
         }
+        ComputedFields: never
         Insert: {
-          analysis: Json
+          analysis: NonNullable<Json>
           created_at?: string
           fixture_id: string
           model_used: string
         }
         Update: {
-          analysis?: Json
+          analysis?: NonNullable<Json>
           created_at?: string
           fixture_id?: string
           model_used?: string
@@ -340,6 +396,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           away_team: string
@@ -389,17 +446,18 @@ export type Database = {
           created_at: string
           fixture_id: string
           id: string
-          picks: Json
+          picks: NonNullable<Json>
           settled_at: string | null
           status: Database["public"]["Enums"]["ticket_status"]
           ticket_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fixture_id: string
           id?: string
-          picks: Json
+          picks: NonNullable<Json>
           settled_at?: string | null
           status?: Database["public"]["Enums"]["ticket_status"]
           ticket_id?: string | null
@@ -409,7 +467,7 @@ export type Database = {
           created_at?: string
           fixture_id?: string
           id?: string
-          picks?: Json
+          picks?: NonNullable<Json>
           settled_at?: string | null
           status?: Database["public"]["Enums"]["ticket_status"]
           ticket_id?: string | null
@@ -441,6 +499,7 @@ export type Database = {
           pick_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           game_id: string
@@ -462,9 +521,9 @@ export type Database = {
       game_schedules: {
         Row: {
           close_hour: number
-          day_schedules: Json
-          draft_day_schedules: Json
           daily_stats_date: string
+          day_schedules: NonNullable<Json>
+          draft_day_schedules: NonNullable<Json>
           draw_hour: number
           draw_minute: number
           enabled: boolean
@@ -476,11 +535,12 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           close_hour: number
-          day_schedules: Json
-          draft_day_schedules: Json
           daily_stats_date?: string
+          day_schedules: NonNullable<Json>
+          draft_day_schedules: NonNullable<Json>
           draw_hour: number
           draw_minute: number
           enabled?: boolean
@@ -494,9 +554,9 @@ export type Database = {
         }
         Update: {
           close_hour?: number
-          day_schedules?: Json
-          draft_day_schedules?: Json
           daily_stats_date?: string
+          day_schedules?: NonNullable<Json>
+          draft_day_schedules?: NonNullable<Json>
           draw_hour?: number
           draw_minute?: number
           enabled?: boolean
@@ -520,6 +580,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -556,11 +617,12 @@ export type Database = {
           service: string
           session_hash: string | null
           source: string
-          spans: Json
+          spans: NonNullable<Json>
           status: number | null
           trace_id: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           created_at?: string
@@ -576,7 +638,7 @@ export type Database = {
           service: string
           session_hash?: string | null
           source: string
-          spans?: Json
+          spans?: NonNullable<Json>
           status?: number | null
           trace_id: string
           user_agent?: string | null
@@ -596,7 +658,7 @@ export type Database = {
           service?: string
           session_hash?: string | null
           source?: string
-          spans?: Json
+          spans?: NonNullable<Json>
           status?: number | null
           trace_id?: string
           user_agent?: string | null
@@ -607,7 +669,7 @@ export type Database = {
         Row: {
           acknowledged_at: string | null
           created_at: string
-          detail: Json
+          detail: NonNullable<Json>
           id: string
           metric: string
           resolution: string | null
@@ -619,10 +681,11 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: string
           metric: string
           resolution?: string | null
@@ -637,7 +700,7 @@ export type Database = {
         Update: {
           acknowledged_at?: string | null
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: string
           metric?: string
           resolution?: string | null
@@ -662,6 +725,7 @@ export type Database = {
           ip: string | null
           phone: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -698,6 +762,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -755,6 +820,7 @@ export type Database = {
           weight: number | null
           win_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           external_id: string
@@ -820,6 +886,7 @@ export type Database = {
           updated_at: string
           venue: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           external_id: string
@@ -861,6 +928,7 @@ export type Database = {
           region: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string | null
@@ -896,7 +964,7 @@ export type Database = {
           loto_multiplier: number | null
           payment_method: string
           phone: string | null
-          picks: Json
+          picks: NonNullable<Json>
           picks_label: string
           pmu_race_id: string | null
           prize: number | null
@@ -906,6 +974,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -918,7 +987,7 @@ export type Database = {
           loto_multiplier?: number | null
           payment_method: string
           phone?: string | null
-          picks: Json
+          picks: NonNullable<Json>
           picks_label: string
           pmu_race_id?: string | null
           prize?: number | null
@@ -940,7 +1009,7 @@ export type Database = {
           loto_multiplier?: number | null
           payment_method?: string
           phone?: string | null
-          picks?: Json
+          picks?: NonNullable<Json>
           picks_label?: string
           pmu_race_id?: string | null
           prize?: number | null
@@ -967,6 +1036,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -986,6 +1056,31 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_ticket_cashout: {
+        Args: {
+          p_admin_id: string
+          p_provider_reference?: string
+          p_request_id: string
+        }
+        Returns: {
+          completed_at: string | null
+          id: string
+          prize: number
+          processed_by: string | null
+          provider_reference: string | null
+          requested_at: string
+          status: string
+          ticket_code: string
+          ticket_id: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "cashout_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       create_ticket_with_payment: {
         Args: {
           p_actor_user_id: string
@@ -995,11 +1090,22 @@ export type Database = {
         }
         Returns: string
       }
-      publish_game_schedules: { Args: { p_user_id: string }; Returns: Json }
-      get_admin_monthly_region_statistics: { Args: never; Returns: Json }
-      get_admin_player_statistics: { Args: never; Returns: Json }
-      get_admin_region_statistics: { Args: never; Returns: Json }
-      get_loto_ball_statistics: { Args: never; Returns: Json }
+      get_admin_monthly_region_statistics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_admin_player_statistics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_admin_region_statistics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_loto_ball_statistics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       has_admin_permission: {
         Args: { _permission: string; _user_id: string }
         Returns: boolean
@@ -1011,10 +1117,41 @@ export type Database = {
         }
         Returns: boolean
       }
-      monitoring_db_stats: { Args: never; Returns: Json }
-      purge_legacy_auth_user: { Args: never; Returns: undefined }
-      remove_legacy_bootstrap_user: { Args: never; Returns: undefined }
-      remove_legacy_user_role: { Args: never; Returns: undefined }
+      monitoring_db_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      publish_game_schedules: { Args: { p_user_id: string }; Returns: Json }
+      purge_legacy_auth_user: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      remove_legacy_bootstrap_user: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      remove_legacy_user_role: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      request_ticket_cashout: {
+        Args: { p_ticket_code: string; p_user_id: string }
+        Returns: {
+          completed_at: string | null
+          id: string
+          prize: number
+          processed_by: string | null
+          provider_reference: string | null
+          requested_at: string
+          status: string
+          ticket_code: string
+          ticket_id: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "cashout_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       set_admin_permissions_atomic: {
         Args: {
           p_actor_user_id: string
